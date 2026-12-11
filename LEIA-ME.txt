@@ -1,0 +1,53 @@
+LANDING PAGE — RECOMEÇO PARA MULHERES (VERSÃO 2)
+
+ARQUIVOS
+- index_recomeco_para_mulheres_v2.html: página completa.
+- index.html dentro do ZIP: cópia pronta para hospedagem.
+
+ALTERAÇÕES DESTA VERSÃO
+1. A duração total do vídeo foi ocultada. O contador de tempo já assistido continua visível.
+2. A barra usa uma curva não linear: preenche mais rapidamente no começo e desacelera conforme o vídeo avança. Ao final, chega a 100%.
+3. Foi adicionado um botão temporário de teste: “Pular para a liberação do WhatsApp”. Ele leva o player para o último minuto e libera o botão de contato.
+
+COMO TESTAR
+1. Abra o HTML em um navegador atualizado, com internet.
+2. Aguarde o player do YouTube carregar.
+3. Clique em “Pular para a liberação do WhatsApp”.
+4. O vídeo deve ir para o último minuto e o botão de contato deve aparecer.
+
+COMO OCULTAR O ATALHO SEM APAGAR O CÓDIGO
+1. Abra o arquivo HTML em um editor de texto.
+2. Procure por: const ENABLE_TEST_SKIP = true;
+3. Troque true por false:
+   const ENABLE_TEST_SKIP = false;
+4. Salve o arquivo. O atalho ficará oculto.
+
+COMO DELETAR DEFINITIVAMENTE O ATALHO
+Se quiser remover o recurso do arquivo:
+1. Apague o bloco HTML entre os comentários:
+   INÍCIO DO ATALHO TEMPORÁRIO DE TESTE
+   FIM DO ATALHO TEMPORÁRIO DE TESTE
+2. Apague o bloco CSS entre:
+   INÍCIO DO CSS DO ATALHO TEMPORÁRIO DE TESTE
+   FIM DO CSS DO ATALHO TEMPORÁRIO DE TESTE
+3. No JavaScript, apague:
+   - a linha const ENABLE_TEST_SKIP = true;
+   - o bloco entre “INÍCIO DAS REFERÊNCIAS DO ATALHO TEMPORÁRIO DE TESTE” e “FIM DAS REFERÊNCIAS DO ATALHO TEMPORÁRIO DE TESTE”;
+   - o bloco entre “INÍCIO DA AÇÃO DO ATALHO TEMPORÁRIO DE TESTE” e “FIM DA AÇÃO DO ATALHO TEMPORÁRIO DE TESTE”;
+   - a linha `if (ENABLE_TEST_SKIP) testSkipButton.disabled = false;` dentro de onPlayerReady.
+4. Salve o arquivo. O bloqueio normal de avanço continuará funcionando.
+
+CONFIGURAÇÕES PRINCIPAIS
+No início do JavaScript, na seção “DADOS DA PÁGINA”, você pode alterar:
+- VIDEO_ID: identificador do vídeo do YouTube.
+- WHATSAPP_NUMBER: número com código do país e DDD, somente números.
+- WHATSAPP_MESSAGE: texto inicial da conversa.
+- CTA_BEFORE_END_SECONDS: quantos segundos antes do fim o contato é liberado.
+
+PUBLICAÇÃO
+Para hospedar, renomeie o arquivo HTML para index.html, se a plataforma exigir esse nome.
+É necessária conexão com a internet para o YouTube e as fontes externas.
+O atalho de teste está ativo nesta versão. Desative-o ou remova-o antes de divulgar a página ao público.
+
+OBSERVAÇÃO SOBRE O BLOQUEIO
+O controle de avanço é feito no navegador por meio da API do YouTube. Ele dificulta o salto para trechos não assistidos dentro da página, mas não é uma proteção absoluta contra manipulação do navegador ou acesso direto ao vídeo no YouTube.
